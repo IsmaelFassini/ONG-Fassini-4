@@ -1,0 +1,77 @@
+/* ==========================================================================
+   5. TEMAS DE ACESSIBILIDADE (Dark Mode / High Contrast)
+   ========================================================================== */
+
+/* * 1. MODO ESCURO (DARK MODE)
+ * Este seletor será aplicado ao <html> pelo JavaScript
+ */
+[data-theme="dark"] {
+  /* Redefine as cores primárias */
+  --color-primary: #3b82f6;       /* Um azul mais brilhante para fundos escuros */
+  --color-primary-dark: #2563eb;
+  --color-primary-light: #1e3a8a; /* Um azul escuro para fundos sutis */
+
+  /* Redefine as cores secundárias */
+  --color-secondary: #facc15;    /* Amarelo, se mantém bem */
+  
+  /* Redefine as cores de Feedback */
+  --color-success: #4ade80;
+  --color-success-light: #166534;
+  --color-warning: #facc15;
+  --color-warning-light: #fef9c3;
+  --color-danger: #f87171;
+  --color-danger-light: #fee2e2;
+
+  /* A MUDANÇA PRINCIPAL: Inverte as cores neutras */
+  --color-neutral-0: #18181b;     /* Fundo principal (era branco, agora é zinco escuro) */
+  --color-neutral-100: #27272a;  /* Fundo do "body" (era cinza claro) */
+  --color-neutral-300: #52525b;  /* Bordas (era cinza médio) */
+  --color-neutral-700: #d4d4d8;  /* Texto secundário (era cinza escuro) */
+  --color-neutral-900: #f4f4f5;  /* Texto principal (era preto) */
+  
+  /* Sombras são mais sutis no escuro, muitas vezes usamos bordas */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+  
+  /* Inverte as cores dos formulários inválidos */
+  --color-danger-light: #450a0a;
+}
+
+
+/* * 2. MODO ALTO CONTRASTE (HIGH CONTRAST)
+ * Foca em preto e branco puros com bordas fortes.
+ */
+[data-theme="high-contrast"] {
+  --color-primary: #0000ff;       /* Azul puro */
+  --color-primary-dark: #0000ff;
+  --color-primary-light: #e0e0ff;
+
+  --color-secondary: #ffff00;    /* Amarelo puro */
+  
+  --color-success: #008000;
+  --color-success-light: #e0ffe0;
+  --color-warning: #ffff00;
+  --color-warning-light: #ffff00;
+  --color-danger: #ff0000;
+  --color-danger-light: #ffe0e0;
+
+  /* Cores neutras com contraste máximo */
+  --color-neutral-0: #ffffff;
+  --color-neutral-100: #ffffff;
+  --color-neutral-300: #000000;  /* Bordas pretas */
+  --color-neutral-700: #000000;
+  --color-neutral-900: #000000;  /* Texto preto */
+  
+  /* Remove sombras, usa bordas */
+  --shadow-sm: none;
+  --shadow-md: 0 0 0 1px #000;
+  --shadow-lg: 0 0 0 1px #000;
+  
+  /* Todos os inputs têm borda preta */
+  .form-input,
+  .form-select,
+  .form-textarea {
+     border: 2px solid #000 !important;
+  }
+}

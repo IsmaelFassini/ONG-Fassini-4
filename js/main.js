@@ -18,6 +18,31 @@ document.addEventListener('DOMContentLoaded', function() {
             navToggle.setAttribute('aria-expanded', !isExpanded);
         });
     }
+    if (navList && navToggle) {
+        navList.addEventListener('click', (event) => {
+            // Procura pelo elemento <a> mais próximo que foi clicado
+            const clickedLink = event.target.closest('a');
+            
+            if (clickedLink) {
+                // Verifica se o link clicado NÃO é um dropdown toggle
+                const isDropdownToggle = clickedLink.classList.contains('dropdown-toggle');
+                
+                // Verifica se estamos na visão mobile (se o hambúrguer está visível)
+                const isMobile = window.getComputedStyle(navToggle).display !== 'none';
+                
+                if (isMobile && !isDropdownToggle) {
+                    // Se for um link normal (ou um link de submenu), 
+                    // feche o menu principal.
+                    navList.classList.remove('is-active');
+                    navToggle.classList.remove('is-active');
+                    navToggle.setAttribute('aria-expanded', 'false');
+                }
+                // Se for um dropdown toggle (isDropdownToggle = true),
+                // o outro listener ('dropdownToggles.forEach') vai cuidar disso,
+                // e nós NÃO queremos fechar o menu principal.
+            }
+        });
+    }
 
     // --- Lógica do Dropdown Mobile (Clique) ---
     const dropdownToggles = document.querySelectorAll('.dropdown-toggle');

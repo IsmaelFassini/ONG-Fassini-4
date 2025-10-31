@@ -10,13 +10,14 @@
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/components.css">    
     <link rel="stylesheet" href="css/navigation.css">
+    <link rel="stylesheet" href="./css/themes.css">
 
     <script src="./js/main.js" defer></script>
     <script src="./js/masks.js" defer></script>
-    
     <script src="./js/templates.js" defer></script>
     <script src="./js/form-logic.js" defer></script>
     <script src="./js/spa-router.js" defer></script>
+    <script src="./js/theme-switcher.js" defer></script>
 
 </head>
 <body class="site-layout">
@@ -65,6 +66,15 @@
         
             <footer class="site-footer">
       <div class="container">
+        
+        <div class="theme-switcher-container" style="margin-bottom: var(--space-lg); padding-top: var(--space-md); border-top: 1px solid var(--color-neutral-300);">
+            <h4 style="color: var(--color-neutral-700); font-weight: var(--font-weight-medium); font-size: var(--font-size-sm); margin-bottom: var(--space-xs);">Opções de Acessibilidade:</h4>
+            <div style="display: flex; gap: var(--space-sm);">
+                <button id="theme-default" class="btn btn-secondary" style="padding: var(--space-xs);">Claro</button>
+                <button id="theme-dark" class="btn btn-secondary" style="padding: var(--space-xs);">Escuro</button>
+                <button id="theme-contrast" class="btn btn-secondary" style="padding: var(--space-xs);">Alto Contraste</button>
+            </div>
+        </div>
         <p>&copy; 2025 ONG Fassini. Todos os direitos reservados.</p>
       </div>
     </footer>
